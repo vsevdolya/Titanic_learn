@@ -1,16 +1,26 @@
-# This is a sample Python script.
-
-# Press ⌃R to execute it or replace it with your code.
-# Press Double ⇧ to search everywhere for classes, files, tool windows, actions, and settings.
+import seaborn as sns
 
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press ⌘F8 to toggle the breakpoint.
+df = sns.load_dataset("titanic")
+
+# Разделим на train & test
+
+train = df.sample(frac=0.8)
+test = df.drop(index=train.index)
+
+# Теперь рассмотрим train данные
+
+print(train.shape)
+print(train.value_counts())
+print(train.isna().sum())
+
+# Для начала возьмем следующие числовые признаки: "age", "fare", "sibsp", "parch"
+# Категориальные: "sex", "embarked"
 
 
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+"""df.dropna(subset=["embarked"], inplace=True)
+df.dropna(subset=["embark_town"], inplace=True)
+df.drop(columns=["deck", "alive", "pclass"], inplace=True)
+median_age = df["age"].median()
+df["age"].fillna(median_age, inplace=True)
+print(df.shape)"""
