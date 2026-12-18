@@ -1,5 +1,5 @@
 import seaborn as sns
-
+from Preprocessor import Preprocessor
 
 df = sns.load_dataset("titanic")
 
@@ -8,16 +8,5 @@ df = sns.load_dataset("titanic")
 train = df.sample(frac=0.8)
 test = df.drop(index=train.index)
 
-# Теперь рассмотрим train данные
-
-print(train["sex"].value_counts().keys())
-# Для начала возьмем следующие числовые признаки: "age", "fare", "sibsp", "parch"
-# Категориальные: "sex", "embarked"
-
-
-"""df.dropna(subset=["embarked"], inplace=True)
-df.dropna(subset=["embark_town"], inplace=True)
-df.drop(columns=["deck", "alive", "pclass"], inplace=True)
-median_age = df["age"].median()
-df["age"].fillna(median_age, inplace=True)
-print(df.shape)"""
+preparation = Preprocessor(["age", "fare", "sibsp", "parch"], ["sex", "embarked"], drop_first=True)
+print(preparation.fit_transform(train).head())
