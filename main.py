@@ -1,12 +1,26 @@
+import pandas as pd
 import seaborn as sns
+
 from Preprocessor import Preprocessor
+from LinearRegression import LinearRegression
 
 df = sns.load_dataset("titanic")
 
-# Разделим на train & test
+SEED = 1
 
-train = df.sample(frac=0.8)
+train = df.sample(frac=0.8, random_state=SEED)
+X_train = train.drop(columns="survived")
+y_train = train["survived"]
+
 test = df.drop(index=train.index)
+X_test = test.drop(columns="survived")
+y_test = test["survived"]
 
 preparation = Preprocessor(["age", "fare", "sibsp", "parch"], ["sex", "embarked"], drop_first=True)
-print(preparation.fit_transform(train).head())
+
+X_train_prepared = preparation.fit_transform(X_train)
+X_test_prepared = preparation.fit_transform(X_test)
+model = LinearRegression()
+model.fit(X_train_prepared, y_train)
+print(model.mse(X_test_prepared, y_test))
+print(model.r2(X_test_prepared, y_test))
