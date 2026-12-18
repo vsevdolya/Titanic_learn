@@ -10,10 +10,7 @@ test = df.drop(index=train.index)
 
 # Теперь рассмотрим train данные
 
-print(train.shape)
-print(train.value_counts())
-print(train.isna().sum())
-
+print(train["sex"].value_counts().keys())
 # Для начала возьмем следующие числовые признаки: "age", "fare", "sibsp", "parch"
 # Категориальные: "sex", "embarked"
 
