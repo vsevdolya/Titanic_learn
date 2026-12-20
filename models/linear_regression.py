@@ -43,19 +43,3 @@ class LinearRegression:
         y_predict = self.intercept_ + X @ self.coef_
 
         return y_predict
-
-   """ def mse(self, X, y):
-        y_pred = self.predict(X)
-        y = np.asarray(y, dtype=float)
-        y_pred = np.asarray(y_pred, dtype=float)
-        mse = np.mean((y_pred - y)**2)
-        return mse
-
-    def r2(self, X, y):
-        y_pred = self.predict(X)
-        y = np.asarray(y, dtype=float)
-        y_pred = np.asarray(y_pred, dtype=float)
-        ss_res = np.sum((y - y_pred) ** 2)
-        ss_tot = np.sum((y - y.mean()) ** 2)
-
-        return 1 - ss_res / ss_tot"""
