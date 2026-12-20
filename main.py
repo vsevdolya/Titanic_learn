@@ -1,10 +1,12 @@
 import pandas as pd
+import numpy as np
 import seaborn as sns
 
 from preprocessing import Preprocessor
-from models import LinearRegression, Ridge
+from models import LinearRegression, Ridge, Lasso
 from metrics import mse, r2
-from models import Lasso
+from pipeline import Pipeline
+
 df = sns.load_dataset("titanic")
 
 SEED = 1
@@ -13,34 +15,31 @@ train = df.sample(frac=0.8, random_state=SEED)
 X_train = train.drop(columns="survived")
 y_train = train["survived"]
 
-print(X_train.shape)
-
 test = df.drop(index=train.index)
 X_test = test.drop(columns="survived")
 y_test = test["survived"]
 
-preparation = Preprocessor(["age", "fare", "sibsp", "parch"], ["sex", "embarked"], drop_first=True)
-
-X_train_prepared = preparation.fit_transform(X_train)
-X_test_prepared = preparation.transform(X_test)
-
 model = LinearRegression()
 ridge = Ridge()
-lasso1 = Lasso()
-lasso10 = Lasso(alpha=10)
-lasso100 = Lasso(alpha=100)
+lasso = Lasso()
 
-model.fit(X_train_prepared, y_train)
-ridge.fit(X_train_prepared, y_train)
-lasso1.fit(X_train_prepared, y_train)
-lasso10.fit(X_train_prepared, y_train)
-lasso100.fit(X_train_prepared, y_train)
+preprocessor_model = Preprocessor(["age", "fare", "sibsp", "parch"], ["sex", "embarked"], drop_first=True)
+preprocessor_ridge = Preprocessor(["age", "fare", "sibsp", "parch"], ["sex", "embarked"], drop_first=True)
+preprocessor_lasso = Preprocessor(["age", "fare", "sibsp", "parch"], ["sex", "embarked"], drop_first=True)
 
-print(lasso1.coef_)
-print(lasso10.coef_)
-print(lasso100.coef_)
+pipeline_model = Pipeline([preprocessor_model, model])
+pipeline_ridge = Pipeline([preprocessor_ridge, ridge])
+pipeline_lasso = Pipeline([preprocessor_lasso, lasso])
 
+pipeline_model.fit(X_train, y_train)
+pipeline_ridge.fit(X_train, y_train)
+pipeline_lasso.fit(X_train, y_train)
 
+y_predict_model = pipeline_model.predict(X_test)
+y_predict_ridge = pipeline_ridge.predict(X_test)
+y_predict_lasso = pipeline_lasso.predict(X_test)
 
-
+print(f"for model: MSE = {mse(y_test, y_predict_model)}, R2 = {r2(y_test, y_predict_model)}")
+print(f"for ridge: MSE = {mse(y_test, y_predict_ridge)}, R2 = {r2(y_test, y_predict_ridge)}")
+print(f"for lasso: MSE = {mse(y_test, y_predict_lasso)}, R2 = {r2(y_test, y_predict_lasso)}")
 
