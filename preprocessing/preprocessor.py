@@ -1,6 +1,6 @@
-from Imputer import Imputer
-from StandardScaler import StandardScaler
-from OneHotEncoder import OneHotEncoder
+from .imputer import Imputer
+from .standard_scaler import StandardScaler
+from .one_hot_encoder import OneHotEncoder
 import pandas as pd
 import numpy as np
 
@@ -68,7 +68,6 @@ class Preprocessor:
 
     def fit_transform(self, data):
         return self.fit(data).transform(data)
-
 
 
 
