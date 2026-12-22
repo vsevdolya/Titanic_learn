@@ -3,6 +3,10 @@ import pandas as pd
 
 
 class LinearRegression:
+
+    '''
+    МНК
+    '''
     def __init__(self):
         self.coef_ = None
         self.intercept_ = None
@@ -21,11 +25,7 @@ class LinearRegression:
         X_arr = np.asarray(X_aug, dtype=float)
         y_arr = np.asarray(y, dtype=float).ravel()
 
-        # solve метод дает на X_test MSE 0.157...
-        # beta = np.linalg.solve(X_arr.T @ X_arr, X_arr.T @ y_arr)
-
-        # inverse инверсия матрицы(aka точное решение) дает на Х_test MSE 0.194
-        beta = np.linalg.inv(X_arr.T @ X_arr) @ X_arr.T @ y_arr
+        beta = np.linalg.solve(X_arr.T @ X_arr, X_arr.T @ y_arr)
 
         self.coef_ = beta[1:]
         self.intercept_ = beta[0]
