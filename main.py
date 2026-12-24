@@ -2,10 +2,7 @@ import pandas as pd
 import numpy as np
 import seaborn as sns
 
-from preprocessing import Preprocessor
-from models import LinearRegression, Ridge, Lasso
-from metrics import mse, r2
-from pipeline import Pipeline
+from ml_lib import Preprocessor, LinearRegression, Ridge, Lasso, mse, r2, Pipeline
 
 df = sns.load_dataset("titanic")
 
@@ -42,4 +39,3 @@ y_predict_lasso = pipeline_lasso.predict(X_test)
 print(f"for model: MSE = {mse(y_test, y_predict_model)}, R2 = {r2(y_test, y_predict_model)}")
 print(f"for ridge: MSE = {mse(y_test, y_predict_ridge)}, R2 = {r2(y_test, y_predict_ridge)}")
 print(f"for lasso: MSE = {mse(y_test, y_predict_lasso)}, R2 = {r2(y_test, y_predict_lasso)}")
-

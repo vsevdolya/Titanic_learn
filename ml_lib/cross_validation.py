@@ -1,7 +1,9 @@
 import numpy as np
+
+
 class KFold:
     def __init__(self, n_splits=5, shuffle=True, random_state=None):
-        if not(isinstance(n_splits, int) and n_splits >= 2):
+        if not (isinstance(n_splits, int) and n_splits >= 2):
             raise ValueError("Количество фолдов должно быть натуральным числом, большим 1")
 
         self.n_splits = n_splits
@@ -46,8 +48,9 @@ class StratifiedKFold(KFold):
                 folds[fold_number].append(part)
         for i in range(n_splits):
             validation = np.concatenate(folds[i])
-            train = np.concatenate([np.concatenate(x) for j, x in enumerate(folds) if j!=i])
+            train = np.concatenate([np.concatenate(x) for j, x in enumerate(folds) if j != i])
             yield train, validation
+
 
 def cross_validate(pipeline_maker, X, y, cv, scoring):
     scores = []
